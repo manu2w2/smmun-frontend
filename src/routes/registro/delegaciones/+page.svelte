@@ -212,14 +212,16 @@
             <h2>Registro de delegaciones cerrado</h2>
             <a href="/registro/">Volver a convocatorias</a>
         {:else}
-            <ol class="progress" aria-label="Progreso del registro" role="list">
-                {#each steps as name, index (name)}
-                    <li aria-current={index === step ? "step" : undefined}>
-                        <span class="step-number">{index + 1}</span>
-                        <span>{name}</span>
-                    </li>
-                {/each}
-            </ol>
+            {#key step}
+                <ol class="progress" aria-label="Progreso del registro" role="list">
+                    {#each steps as name, index (name)}
+                        <li aria-current={index === step ? "step" : undefined}>
+                            <span class="step-number">{index + 1}</span>
+                            <span>{name}</span>
+                        </li>
+                    {/each}
+                </ol>
+            {/key}
             <h2 tabindex="-1" bind:this={title}>{steps[step]}</h2>
             {#if reviewNotice}<p class="message" role="status">{reviewNotice}</p>{/if}
             {#if waiting && step >= 2}
