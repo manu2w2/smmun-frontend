@@ -307,7 +307,8 @@
                                         </label>
                                         {#each optionsFor(choice.committee).slice(0, 3) as _, rank (rank)}
                                             <label>Representación {rank + 1}
-                                                <select bind:value={choice.ids[rank]} required>
+                                                <select value={choice.ids[rank] ?? ""} required
+                                                    onchange={event => { choice.ids[rank] = event.currentTarget.value; }}>
                                                     <option value="">Seleccione una representación</option>
                                                     {#each optionsFor(choice.committee) as option (option.id)}
                                                         <option value={option.id} disabled={choice.ids.some((id, j) => j !== rank && id === option.id)}>{option.name}</option>
