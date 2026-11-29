@@ -69,7 +69,22 @@
 </section>
 
 <style>
-    .delegation-link { display: inline-block; background: #fdca40; color: #190f5b; padding: .7rem 1rem; border-radius: .4rem; font-weight: 700; }
+    .delegation-link {
+        display: inline-flex;
+        min-height: 3.5rem;
+        max-width: 100%;
+        align-items: center;
+        justify-content: center;
+        background: #fdca40;
+        color: #190f5b;
+        padding: .85rem 1.5rem;
+        border-radius: .5rem;
+        font-size: 1.125rem;
+        font-weight: 800;
+        line-height: 1.3;
+        text-align: center;
+        text-decoration: none;
+    }
     .delegation-link:focus-visible { outline: 2px solid #00608a; outline-offset: 3px; }
     .registration-hero {
         position: relative;
