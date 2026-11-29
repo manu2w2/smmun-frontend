@@ -244,7 +244,7 @@
                                 </label>
                             </div>
                         {:else if step === 1}
-                            <p class="intro">La participación requiere estudiar secundaria o un nivel superior y cumplir 12 años antes del inicio del modelo.</p>
+                            <p class="intro">Para participar, se requiere cursar la secundaria o un nivel educativo superior y tener al menos 12 años cumplidos a más tardar el día anterior al inicio del Modelo.</p>
                             {#each participants.slice(0, people) as person, index (index)}
                                 <fieldset>
                                     <legend>Participante {index + 1}</legend>
