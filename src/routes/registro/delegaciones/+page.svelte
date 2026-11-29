@@ -15,17 +15,17 @@
     ];
     const empty = (): Person => Object.fromEntries([...fields.map(([key]) => [key, ""]), ["otherLevel", ""]]);
     const messages: Record<string, string> = {
-        invalid_codes: "Revisa los códigos. Deben estar vigentes, ser distintos y pertenecer a la misma delegación oficial.",
-        invalid_receipt: "Selecciona un PDF, JPG, PNG o WEBP válido de hasta 10 MB.",
-        receipt_required: "Revisa si corresponde adjuntar un comprobante.",
-        preferences_changed: "Las opciones del catálogo cambiaron. Revisa tus preferencias.",
-        review_changed: "Las condiciones del registro cambiaron. Revisa los datos antes de volver a enviar.",
-        ineligible: "Revisa la fecha de nacimiento de cada participante.",
-        invalid_field: "Verifica que cada ficha contenga datos válidos y completos.",
-        invalid_submission: "Revisa los datos y las aceptaciones antes de volver a enviar.",
-        guardian_required: "Confirma la autorización de madre, padre o tutor.",
-        rate_limited: "Hubo varios intentos. Espera un minuto y vuelve a intentar.",
-        key_conflict: "El envío anterior puede haberse recibido. Consulta con Finanzas antes de presentar otra solicitud.",
+        invalid_codes: "Verifique que los códigos estén vigentes. En una codelegación, deben ser distintos y corresponder a la misma delegación oficial.",
+        invalid_receipt: "Adjunte un archivo válido en formato PDF, JPG, PNG o WEBP de hasta 10 MB.",
+        receipt_required: "Verifique si corresponde adjuntar un comprobante de pago.",
+        preferences_changed: "El catálogo se actualizó. Revise las preferencias seleccionadas.",
+        review_changed: "Las condiciones del registro se actualizaron. Revise la información antes de volver a enviar la solicitud.",
+        ineligible: "Verifique que la fecha de nacimiento de cada participante cumpla el requisito de edad.",
+        invalid_field: "Complete o corrija los datos de cada participante.",
+        invalid_submission: "Revise los datos y las aceptaciones requeridas antes de volver a enviar la solicitud.",
+        guardian_required: "Confirme la autorización de la madre, el padre o la persona tutora.",
+        rate_limited: "Se alcanzó el límite de intentos. Vuelva a intentarlo en un minuto.",
+        key_conflict: "Es posible que la solicitud anterior ya se haya recibido. Consulte con Finanzas antes de presentar otra.",
         closed: "El Comité Organizador cerró el registro de delegaciones.",
     };
     let step = $state(0);
@@ -86,7 +86,7 @@
         busy = true;
         try { await action(); } catch (failure) {
             const code = failure instanceof Error ? failure.message : "";
-            error = messages[code] ?? "No pudimos comunicarnos con el registro. Intenta de nuevo.";
+            error = messages[code] ?? "El servicio de registro no está disponible en este momento. Vuelva a intentarlo.";
             await tick();
             errorBox?.focus();
         } finally { busy = false; }
@@ -201,9 +201,9 @@
         {#if error}<p class="message problem" role="alert" tabindex="-1" bind:this={errorBox}>{error}</p>{/if}
         {#if result}
             <h2 tabindex="-1" bind:this={title}>Solicitud recibida</h2>
-            <p>Tu folio es <strong class="folio">{result.folio}</strong>. Guárdalo para cualquier consulta con Finanzas.</p>
-            {#if result.waitlisted}<p class="message">Tu inscripción quedó en lista de espera.</p>{/if}
-            <p>El acuse se enviará a quien presentó la inscripción. La asignación se comunicará después de su confirmación.</p>
+            <p>Folio de la solicitud <strong class="folio">{result.folio}</strong>. Conserve este folio para cualquier consulta con Finanzas.</p>
+            {#if result.waitlisted}<p class="message">La solicitud se registró en la lista de espera.</p>{/if}
+            <p>El acuse de recibo se enviará a la persona que presentó la solicitud. El Comité Organizador comunicará la asignación una vez confirmada.</p>
             <a href="/registro/">Volver a convocatorias</a>
         {:else if !available}
             {#if busy}<p role="status">Consultando el registro…</p>
@@ -225,22 +225,22 @@
             <h2 tabindex="-1" bind:this={title}>{steps[step]}</h2>
             {#if reviewNotice}<p class="message" role="status">{reviewNotice}</p>{/if}
             {#if waiting && step >= 2}
-                <p class="message" role="status">En este momento no hay cupo para tu modalidad. Si envías el formulario, tu inscripción quedará en lista de espera.
-                    {official ? "Tu pago colectivo seguirá acreditado." : "No necesitas pagar ni adjuntar un comprobante. Finanzas te contactará si surge una vacante."}</p>
+                <p class="message" role="status">Actualmente no hay cupo para la modalidad seleccionada. Si se envía el formulario, la solicitud quedará en lista de espera.
+                    {official ? "El pago colectivo seguirá acreditado." : "En esta etapa no se requiere pago ni comprobante. Finanzas se pondrá en contacto si se libera una plaza."}</p>
             {/if}
             {#if pending}
-                <p>Si el envío se interrumpió, puedes reintentar la misma solicitud para recuperar el folio.</p>
+                <p>Si el envío se interrumpió, vuelva a enviar la misma solicitud para recuperar el folio.</p>
                 <button disabled={busy} onclick={() => run(submit)}>Reintentar envío</button>
             {:else}
                 <form onsubmit={advance}>
                     <fieldset disabled={busy}>
                         {#if step === 0}
                             <div class="grid">
-                                <label>¿Cuántas personas se inscriben?
+                                <label>Modalidad de participación
                                     <select bind:value={people}><option value={1}>Individual</option><option value={2}>Codelegación</option></select>
                                 </label>
-                                <label>¿Cómo participan?
-                                    <select bind:value={official}><option value={false}>Por cuenta propia</option><option value={true}>Delegación oficial</option></select>
+                                <label>Tipo de inscripción
+                                    <select bind:value={official}><option value={false}>Independiente</option><option value={true}>Delegación oficial</option></select>
                                 </label>
                             </div>
                         {:else if step === 1}
@@ -254,7 +254,7 @@
                                                 onchange={() => { if (/^[A-Za-z0-9_-]{16,128}$/.test(codes[index])) void run(() => lookup(index)); }} />
                                         </label>
                                         <button class="secondary" type="button" onclick={() => run(() => lookup(index))}>Validar código</button>
-                                        {#if verifiedCodes[index] && verifiedCodes[index] === codes[index]}<p role="status">Código validado. Puedes corregir el nombre.</p>{/if}
+                                        {#if verifiedCodes[index] && verifiedCodes[index] === codes[index]}<p role="status">Código validado. Si el nombre requiere una corrección, edítelo en los campos correspondientes.</p>{/if}
                                     {/if}
                                     {#each participantGroups as group (group.title)}
                                         <div class="field-group">
@@ -264,13 +264,13 @@
                                                     <label>{label}
                                                         {#if type === "select"}
                                                             <select bind:value={person[key]} required>
-                                                                <option value="">Selecciona una opción</option>
+                                                                <option value="">Seleccione una opción</option>
                                                                 {#each key === "level" ? levels : experiences as option (option)}
                                                                     <option value={option}>{option}</option>
                                                                 {/each}
                                                             </select>
                                                         {:else if type === "textarea"}
-                                                            <textarea bind:value={person[key]} placeholder="Escribe NA si no aplica" maxlength="1000" required></textarea>
+                                                            <textarea bind:value={person[key]} placeholder="Indique NA si no corresponde" maxlength="1000" required></textarea>
                                                         {:else}
                                                             <input {type} bind:value={person[key]} maxlength="1000" required />
                                                         {/if}
@@ -285,21 +285,21 @@
                                 </fieldset>
                             {/each}
                             {#if people === 2}
-                                <label>¿Quién presenta la inscripción y recibe los correos?
+                                <label>Persona responsable de la solicitud y de recibir las notificaciones
                                     <select bind:value={responsible}><option value={0}>Participante 1</option><option value={1}>Participante 2</option></select>
                                 </label>
                             {/if}
                         {:else if step === 2}
                             {#if committees.length === 0}
-                                <p>Por ahora no hay comités seleccionables. El equipo revisará tu solicitud de forma manual.</p>
+                                <p>Actualmente no hay comités disponibles para la selección. El Comité Organizador revisará la solicitud manualmente.</p>
                             {:else}
-                                <p>Ordénalos por preferencia. Dentro de cada comité selecciona hasta tres representaciones.</p>
+                                <p>Indique los comités en orden de preferencia y seleccione hasta tres representaciones por comité.</p>
                                 {#each preferences as choice, index (index)}
                                     <fieldset>
                                         <legend>Preferencia {index + 1}</legend>
                                         <label>Comité
                                             <select value={choice.committee} required onchange={event => setCommittee(index, event.currentTarget.value)}>
-                                                <option value="">Selecciona un comité</option>
+                                                <option value="">Seleccione un comité</option>
                                                 {#each committees as committee (committee)}
                                                     <option value={committee} disabled={preferences.some((other, j) => j !== index && other.committee === committee)}>{committee}</option>
                                                 {/each}
@@ -308,7 +308,7 @@
                                         {#each optionsFor(choice.committee).slice(0, 3) as _, rank (rank)}
                                             <label>Representación {rank + 1}
                                                 <select bind:value={choice.ids[rank]} required>
-                                                    <option value="">Selecciona una representación</option>
+                                                    <option value="">Seleccione una representación</option>
                                                     {#each optionsFor(choice.committee) as option (option.id)}
                                                         <option value={option.id} disabled={choice.ids.some((id, j) => j !== rank && id === option.id)}>{option.name}</option>
                                                     {/each}
@@ -339,7 +339,7 @@
                                     </label>
                                     <p>{receipt?.name ?? "PDF, JPG, PNG o WEBP de hasta 10 MB."}</p>
                                 {:else}
-                                    <p>La tarifa todavía no está disponible. Contacta a <a href={"mailto:" + status.financeEmail}>Finanzas</a>.</p>
+                                    <p>La tarifa aún no está disponible. Para más información, consulte a <a href={"mailto:" + status.financeEmail}>Finanzas</a>.</p>
                                 {/if}
                             {/if}
                             <div class="checks">
