@@ -17,7 +17,7 @@ const config = {
                 "style-src": ["self", "unsafe-inline"],
                 "img-src": ["self", "data:", "https:"],
                 "font-src": ["self", "data:"],
-                "connect-src": ["self", "https://*.behold.so", "https://cloudflareinsights.com", ...(process.env.VITE_DELEGATION_API_URL ? [new URL(process.env.VITE_DELEGATION_API_URL).origin] : [])],
+                "connect-src": ["self", "https://*.behold.so", "https://cloudflareinsights.com", ...new Set([process.env.VITE_DELEGATION_API_URL, process.env.VITE_FACULTY_API_URL].filter(Boolean).map(url => new URL(url).origin))],
                 "frame-src": ["https://script.google.com", "https://*.googleusercontent.com"]
             }
         },

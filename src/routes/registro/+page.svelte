@@ -1,8 +1,11 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import { delegationRequest } from "$lib/registration/delegations";
-    let delegationsOpen = false;
+    import { facultyStatus } from "$lib/registration/faculty";
+    let facultyOpen = $state(false);
+    let delegationsOpen = $state(false);
     onMount(() => {
+        facultyStatus().then(status => { facultyOpen = status.open; }).catch(() => {});
         delegationRequest("status").then(status => { delegationsOpen = status.open === true; }).catch(() => {});
     });
     import { registroConfig } from "$lib/data/registro";
@@ -40,15 +43,15 @@
     <img class="hero-star star-right" src="/assets/img/stars/8.svg" alt="" />
     <span>¡Forma parte del SMMUN!</span>
     <h1>Registro {registroConfig.anio}</h1>
-    <p>Muy pronto podrás encontrar aquí las convocatorias para encender tu chispa.</p>
+    <p>Consulta las convocatorias de esta edición.</p>
 </section>
 
-<section class="registration-options" aria-label="Próximas convocatorias">
+<section class="registration-options" aria-label="Convocatorias">
     {#each convocatorias as convocatoria, index}
         <article class:reverse={index % 2 === 1} style="--card-color: {convocatoria.color}">
             <figure>
                 <img src={convocatoria.image} alt={convocatoria.alt} loading={index === 0 ? "eager" : "lazy"} />
-                <span>{index === 0 && delegationsOpen ? "Abierto" : "Próximamente"}</span>
+                <span>{(index === 0 && delegationsOpen) || (index === 1 && facultyOpen) ? "Abierto" : "Próximamente"}</span>
             </figure>
 
             <div class="card-copy">
@@ -58,6 +61,8 @@
                 <strong>{convocatoria.callout}</strong>
                 {#if index === 0 && delegationsOpen}
                 <a class="delegation-link" href="/registro/delegaciones/">Registro de delegaciones</a>
+                {:else if index === 1 && facultyOpen}
+                <a class="delegation-link" href="/registro/faculty/">Registro de faculty</a>
                 {:else}
                 <button type="button" disabled aria-disabled="true">
                     Inscripciones próximamente

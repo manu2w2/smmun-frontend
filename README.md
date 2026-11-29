@@ -62,3 +62,5 @@ La configuración general de la edición se encuentra en:
 ## Formularios de registro
 
 Los antiguos formularios de registro permanecen bajo `src/routes/registro/` como `page.old.svelte`.
+
+Para habilitar el registro de faculty en desarrollo, define VITE_FACULTY_API_URL antes de ejecutar Vite. El formulario consulta la edición y la tarifa vigentes en la API de smmun-register.
