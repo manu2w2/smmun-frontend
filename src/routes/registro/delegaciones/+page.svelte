@@ -222,7 +222,7 @@
                     {/each}
                 </ol>
             {/key}
-            <h2 tabindex="-1" bind:this={title}>{steps[step]}</h2>
+            <h2 tabindex="-1" bind:this={title}>{step === 1 ? (people === 1 ? "Datos del participante" : "Datos de los participantes") : steps[step]}</h2>
             {#if reviewNotice}<p class="message" role="status">{reviewNotice}</p>{/if}
             {#if waiting && step >= 2}
                 <p class="message" role="status">Actualmente no hay cupo para la modalidad seleccionada. Si se envía el formulario, la solicitud quedará en lista de espera.
@@ -247,7 +247,7 @@
                             <p class="intro">Para participar, se requiere cursar la secundaria o un nivel educativo superior y tener al menos 12 años cumplidos para la fecha de inicio del Modelo.</p>
                             {#each participants.slice(0, people) as person, index (index)}
                                 <fieldset>
-                                    <legend>Participante {index + 1}</legend>
+                                    <legend>{people === 1 ? "Participante" : `Participante ${index + 1}`}</legend>
                                     {#if official}
                                         <label>Código individual
                                             <input required maxlength="128" autocomplete="off" bind:value={codes[index]}
