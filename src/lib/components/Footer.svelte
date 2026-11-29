@@ -133,8 +133,8 @@
         height: 2.7rem;
         place-items: center;
         border-radius: 50%;
-        color: #ffffff;
-        background: linear-gradient(135deg, var(--pink), var(--coral), var(--yellow));
+        color: var(--navy);
+        background: var(--pink);
         font-size: 1.25rem;
         text-decoration: none;
         transition: transform 180ms ease;
