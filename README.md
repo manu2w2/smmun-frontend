@@ -19,6 +19,8 @@ npm ci
 npm run dev
 ```
 
+El formulario de delegaciones consulta la API de `smmun-register`. Define `VITE_DELEGATION_API_URL` como variable del proceso antes de ejecutar Vite. El registro se muestra cerrado si falta la configuración.
+
 Antes de publicar cambios:
 
 ```bash

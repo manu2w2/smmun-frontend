@@ -1,4 +1,10 @@
 <script lang="ts">
+    import { onMount } from "svelte";
+    import { delegationRequest } from "$lib/registration/delegations";
+    let delegationsOpen = false;
+    onMount(() => {
+        delegationRequest("status").then(status => { delegationsOpen = status.open === true; }).catch(() => {});
+    });
     import { registroConfig } from "$lib/data/registro";
 
     const convocatorias = [
@@ -42,7 +48,7 @@
         <article class:reverse={index % 2 === 1} style="--card-color: {convocatoria.color}">
             <figure>
                 <img src={convocatoria.image} alt={convocatoria.alt} loading={index === 0 ? "eager" : "lazy"} />
-                <span>Próximamente</span>
+                <span>{index === 0 && delegationsOpen ? "Abierto" : "Próximamente"}</span>
             </figure>
 
             <div class="card-copy">
@@ -50,15 +56,21 @@
                 <h2>{convocatoria.title}</h2>
                 <p>{convocatoria.text}</p>
                 <strong>{convocatoria.callout}</strong>
+                {#if index === 0 && delegationsOpen}
+                <a class="delegation-link" href="/registro/delegaciones/">Abrir registro de delegaciones</a>
+                {:else}
                 <button type="button" disabled aria-disabled="true">
                     Inscripciones próximamente
                 </button>
+                {/if}
             </div>
         </article>
     {/each}
 </section>
 
 <style>
+    .delegation-link { display: inline-block; background: #fdca40; color: #190f5b; padding: .7rem 1rem; border-radius: .4rem; font-weight: 700; }
+    .delegation-link:focus-visible { outline: 2px solid #00608a; outline-offset: 3px; }
     .registration-hero {
         position: relative;
         overflow: hidden;
