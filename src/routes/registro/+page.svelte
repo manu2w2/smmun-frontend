@@ -57,7 +57,7 @@
                 <p>{convocatoria.text}</p>
                 <strong>{convocatoria.callout}</strong>
                 {#if index === 0 && delegationsOpen}
-                <a class="delegation-link" href="/registro/delegaciones/">Abrir registro de delegaciones</a>
+                <a class="delegation-link" href="/registro/delegaciones/">Registro de delegaciones</a>
                 {:else}
                 <button type="button" disabled aria-disabled="true">
                     Inscripciones próximamente
