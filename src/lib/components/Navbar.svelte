@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { page } from "$app/state";
     import { onMount } from "svelte";
     import { registroConfig } from "$lib/data/registro";
@@ -27,7 +28,7 @@
     });
 
     function isActive(href: string) {
-        return href === "/" ? page.url.pathname === "/" : page.url.pathname.startsWith(href);
+        return href === "/" ? page.url.pathname === base + "/" : page.url.pathname.startsWith(base + href);
     }
 
     function closeMenu() {
@@ -45,8 +46,8 @@
 
 <nav class:home class:scrolled class:menu-open={menuOpen} aria-label="Navegación principal">
     <div class="nav-inner">
-        <a class="brand" href="/" aria-label={`${registroConfig.edicion}, inicio`} onclick={closeMenu}>
-            <img src="/assets/img/logos/principal.svg" alt="" />
+        <a class="brand" href="{base}/" aria-label={`${registroConfig.edicion}, inicio`} onclick={closeMenu}>
+            <img src="{base}/assets/img/logos/principal.svg" alt="" />
             <span>
                 <strong>{registroConfig.edicion}</strong>
                 <em>{registroConfig.lema}</em>
@@ -55,8 +56,8 @@
 
         <div class="desktop-links">
             {#each pages as item}
-                <a class:active={isActive(item.href)} href={item.href} style="--item-color: {item.color}">
-                    <img src="/assets/img/stars/{item.star}" alt="" />
+                <a class:active={isActive(item.href)} href={base + item.href} style="--item-color: {item.color}">
+                    <img src="{base}/assets/img/stars/{item.star}" alt="" />
                     <span>{item.label}</span>
                 </a>
             {/each}
@@ -78,10 +79,10 @@
     </div>
 
     <div id="mobile-menu" class="mobile-menu" class:active={menuOpen} aria-hidden={!menuOpen}>
-        <img class="menu-star star-one" src="/assets/img/stars/4.svg" alt="" />
-        <img class="menu-star star-two" src="/assets/img/stars/9.svg" alt="" />
+        <img class="menu-star star-one" src="{base}/assets/img/stars/4.svg" alt="" />
+        <img class="menu-star star-two" src="{base}/assets/img/stars/9.svg" alt="" />
         <div class="mobile-brand">
-            <img src="/assets/img/logos/principal.svg" alt="Logo SMMUN" />
+            <img src="{base}/assets/img/logos/principal.svg" alt="Logo SMMUN" />
             <p>{registroConfig.edicion}</p>
             <span>{registroConfig.lema}</span>
         </div>
@@ -90,12 +91,12 @@
             {#each pages as item, index}
                 <a
                     class:active={isActive(item.href)}
-                    href={item.href}
+                    href={base + item.href}
                     style="--item-color: {item.color}; --delay: {index * 55}ms"
                     tabindex={menuOpen ? 0 : -1}
                     onclick={closeMenu}
                 >
-                    <img src="/assets/img/stars/{item.star}" alt="" />
+                    <img src="{base}/assets/img/stars/{item.star}" alt="" />
                     {item.label}
                 </a>
             {/each}

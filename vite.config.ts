@@ -1,10 +1,10 @@
 import { sveltekit } from "@sveltejs/kit/vite";
 import { svelteSitemap } from 'svelte-sitemap/vite';
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
     plugins: [
         sveltekit(),
-        svelteSitemap({ domain: 'https://smmun.com', resetTime: true, ignore: ['registro/valladolidmun', 'privacidad'], changeFreq: 'monthly' })
+        !loadEnv(mode, ".").VITE_STAGING && svelteSitemap({ domain: 'https://smmun.com', resetTime: true, ignore: ['registro/valladolidmun', 'privacidad'], changeFreq: 'monthly' })
     ]
-});
+}));

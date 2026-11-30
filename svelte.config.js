@@ -8,6 +8,7 @@ const config = {
     preprocess: vitePreprocess(),
 
     kit: {
+        paths: { base: process.env.PAGES_BASE_PATH ?? "", relative: false },
         csp: {
             directives: {
                 "default-src": ["self"],

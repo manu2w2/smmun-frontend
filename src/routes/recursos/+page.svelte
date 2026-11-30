@@ -1,13 +1,14 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { registroConfig } from "$lib/data/registro";
 </script>
 
 <section class="resources-coming-soon">
     <div class="orbit orbit-one"></div>
     <div class="orbit orbit-two"></div>
-    <img class="star star-one" src="/assets/img/stars/1.svg" alt="" />
-    <img class="star star-two" src="/assets/img/stars/6.svg" alt="" />
-    <img class="star star-three" src="/assets/img/stars/10.svg" alt="" />
+    <img class="star star-one" src="{base}/assets/img/stars/1.svg" alt="" />
+    <img class="star star-two" src="{base}/assets/img/stars/6.svg" alt="" />
+    <img class="star star-three" src="{base}/assets/img/stars/10.svg" alt="" />
 
     <div class="content">
         <span class="eyebrow">{registroConfig.edicion}</span>
@@ -19,7 +20,7 @@
             <div aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
 
-        <a href="/">Volver al inicio <span aria-hidden="true">→</span></a>
+        <a href="{base}/">Volver al inicio <span aria-hidden="true">→</span></a>
     </div>
 </section>
 

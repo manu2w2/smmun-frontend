@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import SmmunEdition from "$lib/components/SmmunEdition.svelte";
     import { registroConfig } from "$lib/data/registro";
 
@@ -99,7 +100,7 @@
 </script>
 
 <section class="about-hero">
-    <img class="about-star" src="/assets/img/stars/2.svg" alt="" />
+    <img class="about-star" src="{base}/assets/img/stars/2.svg" alt="" />
     <div class="about-heading">
         <span>Conoce nuestra historia</span>
         <h1>¿Quiénes somos?</h1>
@@ -112,7 +113,7 @@
             <p>Tras el éxito de su primer año en 2016, se llevan a cabo ediciones anuales en Mérida, Yucatán. Estudiantes de secundaria, preparatoria y universidad entre los {registroConfig.participantes.edadMinima} y {registroConfig.participantes.edadMaxima} años están invitados a participar en uno de los principales espacios de participación juvenil inspirados en la ONU en el sureste de México.</p>
         </div>
         <figure>
-            <img src="/assets/img/about.webp" alt="Participante de SMMUN" />
+            <img src="{base}/assets/img/about.webp" alt="Participante de SMMUN" />
         </figure>
     </div>
 </section>
@@ -126,7 +127,7 @@
         <strong>Somos personas encendiendo su chispa.</strong>
     </div>
     <figure>
-        <img src="/assets/img/edition-galaxy.webp" alt={`Galaxia, inspiración visual de ${registroConfig.lema}`} loading="lazy" />
+        <img src="{base}/assets/img/edition-galaxy.webp" alt={`Galaxia, inspiración visual de ${registroConfig.lema}`} loading="lazy" />
     </figure>
 </section>
 
@@ -136,13 +137,13 @@
         <p>{mission}</p>
     </div>
     <figure>
-        <img src="/assets/img/mission.webp" alt="Equipo de SMMUN" loading="lazy" />
+        <img src="{base}/assets/img/mission.webp" alt="Equipo de SMMUN" loading="lazy" />
     </figure>
 </section>
 
 <section class="purpose-section vision">
     <figure>
-        <img src="/assets/img/vision.webp" alt="Integrantes de SMMUN" loading="lazy" />
+        <img src="{base}/assets/img/vision.webp" alt="Integrantes de SMMUN" loading="lazy" />
     </figure>
     <div class="purpose-copy">
         <span class="vertical-label">VISIÓN</span>

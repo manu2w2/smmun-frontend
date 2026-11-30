@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import type { PageData } from './$types';
 
     let { data }: { data: PageData } = $props();
@@ -71,7 +72,7 @@
             <h2>Cambios a este aviso</h2>
             <p>Las actualizaciones se publicarán en esta página con su nueva fecha o versión. Si se propone un uso que requiera un consentimiento adicional, se solicitará antes de realizarlo.</p>
         </section>
-        <a class="back" href="/registro/valladolidmun/">Volver al registro →</a>
+        <a class="back" href="{base}/registro/valladolidmun/">Volver al registro →</a>
     </article>
 </section>
 

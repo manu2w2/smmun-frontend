@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { onMount } from "svelte";
     import { delegationRequest } from "$lib/registration/delegations";
     import { facultyStatus } from "$lib/registration/faculty";
@@ -39,8 +40,8 @@
 </script>
 
 <section class="registration-hero">
-    <img class="hero-star star-left" src="/assets/img/stars/3.svg" alt="" />
-    <img class="hero-star star-right" src="/assets/img/stars/8.svg" alt="" />
+    <img class="hero-star star-left" src="{base}/assets/img/stars/3.svg" alt="" />
+    <img class="hero-star star-right" src="{base}/assets/img/stars/8.svg" alt="" />
     <span>¡Forma parte del SMMUN!</span>
     <h1>Registro {registroConfig.anio}</h1>
     <p>Consulta las convocatorias de esta edición.</p>
@@ -50,7 +51,7 @@
     {#each convocatorias as convocatoria, index}
         <article class:reverse={index % 2 === 1} style="--card-color: {convocatoria.color}">
             <figure>
-                <img src={convocatoria.image} alt={convocatoria.alt} loading={index === 0 ? "eager" : "lazy"} />
+                <img src={base + convocatoria.image} alt={convocatoria.alt} loading={index === 0 ? "eager" : "lazy"} />
                 <span>{(index === 0 && delegationsOpen) || (index === 1 && facultyOpen) ? "Abierto" : "Próximamente"}</span>
             </figure>
 
@@ -60,9 +61,9 @@
                 <p>{convocatoria.text}</p>
                 <strong>{convocatoria.callout}</strong>
                 {#if index === 0 && delegationsOpen}
-                <a class="delegation-link" href="/registro/delegaciones/">Registro de delegaciones</a>
+                <a class="delegation-link" href="{base}/registro/delegaciones/">Registro de delegaciones</a>
                 {:else if index === 1 && facultyOpen}
-                <a class="delegation-link" href="/registro/faculty/">Registro de faculty</a>
+                <a class="delegation-link" href="{base}/registro/faculty/">Registro de faculty</a>
                 {:else}
                 <button type="button" disabled aria-disabled="true">
                     Inscripciones próximamente

@@ -1,0 +1,57 @@
+name: Staging Pages
+
+on:
+  push:
+    branches: [stage]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'manu2w2/smmun-frontend' && github.ref == 'refs/heads/stage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PAGES_BASE_PATH: /smmun-frontend
+      VITE_STAGING: 'true'
+      VITE_DELEGATION_API_URL: https://thospiqlsgtsxzkbpkux.supabase.co/functions/v1/delegation-registration
+      VITE_FACULTY_API_URL: https://thospiqlsgtsxzkbpkux.supabase.co/functions/v1/faculty-registration
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.18.0
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: |
+          test -f build/registro/delegaciones/index.html
+          test -f build/registro/faculty/index.html
+          grep -q 'noindex, nofollow' build/registro/delegaciones/index.html
+          grep -q 'noindex, nofollow' build/registro/faculty/index.html
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: build
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deployment

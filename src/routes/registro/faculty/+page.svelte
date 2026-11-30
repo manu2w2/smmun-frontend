@@ -1,9 +1,8 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { onMount, tick } from "svelte";
-    import TituloRegistro from "$lib/components/TituloRegistro.svelte";
     import { facultyStatus, submitFaculty, type FacultyStatus } from "$lib/registration/faculty";
-    import "$lib/styles/our-spark-tokens.css";
-    import "$lib/styles/our-spark-typography.css";
+    import RegistrationPage from "$lib/components/RegistrationPage.svelte";
 
     const fields = [
         ["firstName", "Nombres", "text", "given-name"], ["lastName", "Apellidos", "text", "family-name"],
@@ -135,83 +134,84 @@
     }
 </script>
 
-<TituloRegistro text="Registro de faculty" edition="SMMUN 2027 · Our Spark" tagline="Delegaciones oficiales" />
-<div class="our-spark faculty">
-    <section class="sheet" aria-label="Registro de faculty">
-        {#if loadFailed}
-            <h2>No pudimos consultar la convocatoria</h2>
-            <button type="button" onclick={load}>Volver a intentar</button>
-        {:else if !status}
-            <p role="status">Consultando la convocatoria…</p>
-        {:else if received}
-            <h2 tabindex="-1" bind:this={heading}>Solicitud recibida</h2>
-            <p>Conserva tu folio de faculty para consultas y ampliaciones.</p>
-            <p class="folio"><strong>{received}</strong></p>
-            <p>El pago está en revisión. Enviaremos el acuse al correo registrado en el alta. Tras la aprobación del pago, cada integrante deberá completar su registro de delegaciones.</p>
-            <a href="/registro/">Volver a las convocatorias</a>
-        {:else if !status.open}
-            <h2 tabindex="-1" bind:this={heading}>Registro de faculty cerrado</h2>
-            <p>La recepción de altas y ampliaciones está cerrada.</p>
-            <a href="/registro/">Volver a las convocatorias</a>
-        {:else}
-            <h2 tabindex="-1" bind:this={heading}>{reviewing ? "Revisar solicitud" : "Delegación oficial"}</h2>
-            {#if error && !badField}<p role="alert" class="notice" tabindex="-1" bind:this={errorBox}>{error}</p>{/if}
-            {#snippet fieldError(id: string)}
-                {#if badField === id}<span class="field-error" id="field-error" role="alert">{error}</span>{/if}
-            {/snippet}
-            <form hidden={reviewing} novalidate onsubmit={(event) => { event.preventDefault(); void review(); }}>
-                <fieldset>
-                    <legend>¿Qué trámite vas a realizar?</legend>
-                    <div class="choices">
-                        <label><input type="radio" name="kind" checked={kind === "initial"} onchange={() => changeKind("initial")} /> Registrar una delegación</label>
-                        <label><input type="radio" name="kind" checked={kind === "expansion"} onchange={() => changeKind("expansion")} /> Ampliar una delegación</label>
-                    </div>
+<RegistrationPage title="Registro de faculty">
+    {#if loadFailed}
+        <h2 class="message problem">No pudimos consultar la convocatoria</h2>
+        <button type="button" onclick={load}>Volver a intentar</button>
+    {:else if !status}
+        <p role="status">Consultando la convocatoria…</p>
+    {:else if received}
+        <h2 tabindex="-1" bind:this={heading}>Solicitud recibida</h2>
+        <p>Conserva tu folio de faculty para consultas y ampliaciones.</p>
+        <p class="folio"><strong>{received}</strong></p>
+        <p>El pago está en revisión. Enviaremos el acuse al correo registrado en el alta. Tras la aprobación del pago, cada integrante deberá completar su registro de delegaciones.</p>
+        <a href="{base}/registro/">Volver a las convocatorias</a>
+    {:else if !status.open}
+        <h2 tabindex="-1" bind:this={heading}>Registro de faculty cerrado</h2>
+        <p>La recepción de altas y ampliaciones está cerrada.</p>
+        <a href="{base}/registro/">Volver a las convocatorias</a>
+    {:else}
+        <h2 tabindex="-1" bind:this={heading}>{reviewing ? "Revisar solicitud" : "Delegación oficial"}</h2>
+        {#if error && !badField}<p role="alert" class="message problem" tabindex="-1" bind:this={errorBox}>{error}</p>{/if}
+        {#snippet fieldError(id: string)}
+            {#if badField === id}<span class="field-error" id="field-error" role="alert">{error}</span>{/if}
+        {/snippet}
+        <form hidden={reviewing} novalidate onsubmit={(event) => { event.preventDefault(); void review(); }}>
+            <fieldset class="form-card">
+                <legend>¿Qué trámite vas a realizar?</legend>
+                <div class="choices">
+                    <label><input type="radio" name="kind" checked={kind === "initial"} onchange={() => changeKind("initial")} /> Registrar una delegación</label>
+                    <label><input type="radio" name="kind" checked={kind === "expansion"} onchange={() => changeKind("expansion")} /> Ampliar una delegación</label>
+                </div>
+            </fieldset>
+            {#if kind === "initial"}
+                <fieldset class="form-card"><legend>Datos del faculty</legend>
+                    <div class="grid">{#each fields as [id, title, type, autocomplete] (id)}
+                        <label>{title}<input {id} {type} {autocomplete} maxlength="254" required bind:value={contact[id]}
+                            aria-invalid={badField === id} aria-describedby={badField === id ? "field-error" : undefined} />
+                            {@render fieldError(id)}</label>
+                    {/each}</div>
                 </fieldset>
-                {#if kind === "initial"}
-                    <fieldset><legend>Datos del faculty</legend>
-                        <div class="grid">{#each fields as [id, title, type, autocomplete] (id)}
-                            <label>{title}<input {id} {type} {autocomplete} maxlength="254" required bind:value={contact[id]}
-                                aria-invalid={badField === id} aria-describedby={badField === id ? "field-error" : undefined} />
-                                {@render fieldError(id)}</label>
-                        {/each}</div>
-                    </fieldset>
-                {:else}
+            {:else}
+                <div class="form-card">
                     <label>Folio de faculty<input id="folio" bind:value={folio} required autocomplete="off" spellcheck="false"
                         aria-invalid={badField === "folio"} aria-describedby={badField === "folio" ? "field-error" : undefined} />
                         {@render fieldError("folio")}</label>
-                {/if}
-                <fieldset><legend>{kind === "initial" ? "Integrantes previstos" : "Integrantes adicionales"}</legend>
-                    <p>{kind === "initial" ? "Incluye al menos cuatro personas." : "Incluye únicamente a las personas que deseas añadir."}</p>
-                    {#each roster as _, i (i)}
-                        <div class="member">
-                            <label>Nombre completo · Integrante {i + 1}<input id={"member-" + i} bind:value={roster[i]}
-                                maxlength="254" required aria-invalid={badField === "member-" + i}
-                                aria-describedby={badField === "member-" + i ? "field-error" : undefined} />
-                                {@render fieldError("member-" + i)}</label>
-                            {#if roster.length > minimum}
-                                <button type="button" aria-label={"Quitar integrante " + (i + 1)}
-                                    onclick={async () => { roster.splice(i, 1); await tick(); document.getElementById("member-" + Math.min(i, roster.length - 1))?.focus(); }}>Quitar</button>
-                            {/if}
-                        </div>
-                    {/each}
-                    <button type="button" onclick={async () => { roster.push(""); await tick(); document.getElementById("member-" + (roster.length - 1))?.focus(); }}>Añadir integrante</button>
-                </fieldset>
-                <fieldset><legend>{kind === "initial" ? "Pago colectivo" : "Pago complementario"}</legend>
-                    <div class="amount"><span>{roster.length} × {money.format(status.unitAmount / 100)} por persona</span><strong>{total} MXN</strong></div>
-                    <p class="instructions">{status.instructions}</p>
-                    {#key kind}<label>Comprobante de pago <small>PDF, JPG, PNG o WEBP de hasta 10 MB</small>
-                        <input id="receipt" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp"
-                            onchange={e => { receipt = e.currentTarget.files?.[0]; }}
-                            aria-invalid={badField === "receipt"} aria-describedby={badField === "receipt" ? "field-error" : undefined} />
-                        {@render fieldError("receipt")}</label>{/key}
-                </fieldset>
-                <label class="consent"><input id="privacy" type="checkbox" bind:checked={privacy} required
-                    aria-invalid={badField === "privacy"} aria-describedby={badField === "privacy" ? "field-error" : undefined} />
-                    Acepto el <a href={status.privacyUrl} target="_blank" rel="noreferrer">aviso de privacidad</a>.</label>
-                {@render fieldError("privacy")}
-                <button class="primary" type="submit">Revisar solicitud</button>
-            </form>
-            {#if reviewing}
+                </div>
+            {/if}
+            <fieldset class="form-card"><legend>{kind === "initial" ? "Integrantes previstos" : "Integrantes adicionales"}</legend>
+                <p>{kind === "initial" ? "Incluye al menos cuatro personas." : "Incluye únicamente a las personas que deseas añadir."}</p>
+                {#each roster as _, i (i)}
+                    <div class="member">
+                        <label>Nombre completo · Integrante {i + 1}<input id={"member-" + i} bind:value={roster[i]}
+                            maxlength="254" required aria-invalid={badField === "member-" + i}
+                            aria-describedby={badField === "member-" + i ? "field-error" : undefined} />
+                            {@render fieldError("member-" + i)}</label>
+                        {#if roster.length > minimum}
+                            <button class="secondary" type="button" aria-label={"Quitar integrante " + (i + 1)}
+                                onclick={async () => { roster.splice(i, 1); await tick(); document.getElementById("member-" + Math.min(i, roster.length - 1))?.focus(); }}>Quitar</button>
+                        {/if}
+                    </div>
+                {/each}
+                <button class="secondary" type="button" onclick={async () => { roster.push(""); await tick(); document.getElementById("member-" + (roster.length - 1))?.focus(); }}>Añadir integrante</button>
+            </fieldset>
+            <fieldset class="form-card"><legend>{kind === "initial" ? "Pago colectivo" : "Pago complementario"}</legend>
+                <div class="amount"><span>{roster.length} × {money.format(status.unitAmount / 100)} por persona</span><strong>{total} MXN</strong></div>
+                <p class="instructions">{status.instructions}</p>
+                {#key kind}<label>Comprobante de pago <small>PDF, JPG, PNG o WEBP de hasta 10 MB</small>
+                    <input id="receipt" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp"
+                        onchange={e => { receipt = e.currentTarget.files?.[0]; }}
+                        aria-invalid={badField === "receipt"} aria-describedby={badField === "receipt" ? "field-error" : undefined} />
+                    {@render fieldError("receipt")}</label>{/key}
+            </fieldset>
+            <label class="consent"><input id="privacy" type="checkbox" bind:checked={privacy} required
+                aria-invalid={badField === "privacy"} aria-describedby={badField === "privacy" ? "field-error" : undefined} />
+                Acepto el <a href={status.privacyUrl} target="_blank" rel="noreferrer">aviso de privacidad</a>.</label>
+            {@render fieldError("privacy")}
+            <div class="actions"><button type="submit">Revisar solicitud</button></div>
+        </form>
+        {#if reviewing}
+            <div class="form-card">
                 <h3>{kind === "initial" ? "Alta de delegación oficial" : "Ampliación de delegación oficial"}</h3>
                 {#if kind === "initial"}<dl class="grid">{#each fields as [id, title] (id)}
                     <div><dt>{title}</dt><dd>{contact[id]}</dd></div>
@@ -220,34 +220,23 @@
                 <ol>{#each roster as name, i (i)}<li>{name}</li>{/each}</ol>
                 <div class="amount"><span>{roster.length} × {money.format(status.unitAmount / 100)}</span><strong>{total} MXN</strong></div>
                 <p>Comprobante · {receipt?.name}</p>
-                <div class="actions">
-                    {#if !uncertain}<button disabled={sending} onclick={() => { reviewing = false; error = ""; void focusHeading(); }}>Editar solicitud</button>{/if}
-                    <button class="primary" disabled={sending} onclick={submit}>{sending ? "Enviando…" : uncertain ? "Reintentar envío" : "Enviar solicitud"}</button>
-                </div>
-            {/if}
+            </div>
+            <div class="actions">
+                {#if !uncertain}<button class="secondary" disabled={sending} onclick={() => { reviewing = false; error = ""; void focusHeading(); }}>Editar solicitud</button>{/if}
+                <button disabled={sending} onclick={submit}>{sending ? "Enviando…" : uncertain ? "Reintentar envío" : "Enviar solicitud"}</button>
+            </div>
         {/if}
-    </section>
-</div>
+    {/if}
+</RegistrationPage>
 
 <style>
-    .faculty { background: var(--color-white); color: var(--brand-indigo); font-family: var(--font-primary); }
-    .sheet { max-width: 48rem; margin-inline: auto; padding: clamp(1.1rem, 4vw, 3rem) 1.25rem 4rem; overflow-wrap: anywhere; }
-    h2, legend, h3 { color: var(--brand-indigo); font-weight: 750; }
-    h2 { margin-bottom: 1.4rem; } h3, legend { font-size: 1.2rem; }
-    fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 1rem 0; border: 0; border-bottom: 1px solid var(--color-input-border); }
-    legend { float: none; width: auto; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-    label { display: grid; gap: .35rem; font-weight: 650; }
-    input:not([type="radio"], [type="checkbox"]) { width: 100%; min-width: 0; padding: .65rem; border: 1px solid var(--color-input-border); border-radius: var(--radius-sm); background: white; color: inherit; }
-    input { accent-color: var(--brand-blue); } small, dd { font-weight: 450; }
-    .choices, .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .choices label, .consent { display: block; } .consent { margin-bottom: 1rem; }
-    .member { display: flex; align-items: end; gap: .6rem; margin-bottom: .75rem; } .member label { flex: 1; }
-    .amount { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: 1rem; border-left: .25rem solid var(--brand-yellow); background: color-mix(in srgb, var(--brand-indigo) 5%, white); }
-    .amount strong { font-size: 1.25rem; } .instructions { white-space: pre-line; margin-block: 1rem; }
-    .folio { font-size: 1.2rem; }
-    a { color: var(--brand-blue); } button { min-height: 44px; padding: .55rem 1rem; color: var(--brand-blue); background: white; border: 1px solid currentColor; border-radius: var(--radius-md); font-weight: 700; }
-    button.primary { background: var(--brand-yellow); color: var(--brand-indigo); } button:disabled { opacity: .65; }
-    .field-error, .notice { font-weight: 650; color: var(--brand-indigo); border-left: 3px solid var(--brand-coral); padding-left: .6rem; }
-    :is(a, input, button, [tabindex]):focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }
+    .choices { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .member { display: flex; align-items: end; gap: .6rem; margin-bottom: .75rem; }
+    .member label { flex: 1; min-width: 0; }
+    .amount {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem;
+        padding: 1rem; border-left: .25rem solid var(--brand-yellow); background: var(--form-paper);
+    }
+    .amount strong { font-size: 1.25rem; }
+    .instructions { margin-block: 1rem; }
 </style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import BeholdWidget from "@behold/svelte";
     import { nombreEdicion, registroConfig } from "$lib/data/registro";
 
@@ -24,25 +25,25 @@
 </script>
 
 <svelte:head>
-    <link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp">
+    <link rel="preload" href="{base}/assets/img/hero.webp" as="image" type="image/webp">
     {@html `<script type="application/ld+json">${structuredData}</script>`}
 </svelte:head>
 
 <section class="hero">
     <div class="hero-glow"></div>
-    <img class="floating-star star-one" src="/assets/img/stars/2.svg" alt="" />
-    <img class="floating-star star-two" src="/assets/img/stars/8.svg" alt="" />
-    <img class="floating-star star-three" src="/assets/img/stars/12.svg" alt="" />
+    <img class="floating-star star-one" src="{base}/assets/img/stars/2.svg" alt="" />
+    <img class="floating-star star-two" src="{base}/assets/img/stars/8.svg" alt="" />
+    <img class="floating-star star-three" src="{base}/assets/img/stars/12.svg" alt="" />
 
     <div class="hero-content">
-        <img class="hero-logo" src="/assets/img/logos/principal.svg" alt="Logo del Modelo de Naciones Unidas del Sureste Mexicano" />
+        <img class="hero-logo" src="{base}/assets/img/logos/principal.svg" alt="Logo del Modelo de Naciones Unidas del Sureste Mexicano" />
         <p>{registroConfig.edicion}</p>
         <h1>{registroConfig.lema}</h1>
     </div>
 
     <div class="planet-stage">
         <div class="planet">
-            <img class="planet-art" src="/assets/img/semicircle.png" alt="" />
+            <img class="planet-art" src="{base}/assets/img/semicircle.png" alt="" />
             <a class="scroll-cue" href="#bienvenida" aria-label="Descubrir más">
                 <span>Descubre</span>
                 <i class="fa-solid fa-chevron-down"></i>
@@ -52,14 +53,14 @@
 </section>
 
 <section id="bienvenida" class="quote-section">
-    <img src="/assets/img/stars/6.svg" alt="" />
+    <img src="{base}/assets/img/stars/6.svg" alt="" />
     <blockquote>
         “We are stardust brought to life,<br />
         then empowered by the universe to figure itself out<br />
         — and we have only just begun.”
         <cite>Neil deGrasse Tyson</cite>
     </blockquote>
-    <a href="/quienes-somos/">Conoce nuestra chispa <span aria-hidden="true">→</span></a>
+    <a href="{base}/quienes-somos/">Conoce nuestra chispa <span aria-hidden="true">→</span></a>
 </section>
 
 <section class="instagram-section">

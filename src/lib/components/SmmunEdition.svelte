@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     let {
         year,
         edition,
@@ -37,7 +38,7 @@
                 {#each imageIndexes as index}
                     <figure class:wide={index === 0}>
                         <img
-                            src="/assets/img/ediciones/{year}/img{index + 1}.webp"
+                            src="{base}/assets/img/ediciones/{year}/img{index + 1}.webp"
                             alt="Edición {year} del SMMUN"
                             loading="lazy"
                         />

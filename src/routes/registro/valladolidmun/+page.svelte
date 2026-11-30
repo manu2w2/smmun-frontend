@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import TituloRegistro from "$lib/components/TituloRegistro.svelte";
 </script>
 
@@ -7,7 +8,7 @@
 <section class="registration-closed" aria-labelledby="closure-title">
     <h2 id="closure-title">Las inscripciones a ValladolidMUN 2026 han cerrado.</h2>
     <p>Gracias por tu interés en formar parte de ValladolidMUN.</p>
-    <a class="back" href="/">Volver al inicio →</a>
+    <a class="back" href="{base}/">Volver al inicio →</a>
 </section>
 
 <style>

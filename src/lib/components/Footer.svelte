@@ -1,14 +1,15 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { registroConfig } from "$lib/data/registro";
 </script>
 
 <footer>
-    <img class="decor decor-left" src="/assets/img/stars/5.svg" alt="" />
-    <img class="decor decor-right" src="/assets/img/stars/10.svg" alt="" />
+    <img class="decor decor-left" src="{base}/assets/img/stars/5.svg" alt="" />
+    <img class="decor decor-right" src="{base}/assets/img/stars/10.svg" alt="" />
 
     <div class="footer-main">
         <div class="identity">
-            <img src="/assets/img/logos/principal.svg" alt="Logo del SMMUN" />
+            <img src="{base}/assets/img/logos/principal.svg" alt="Logo del SMMUN" />
             <div>
                 <p>Modelo de Naciones Unidas<br />del Sureste Mexicano</p>
                 <span>{registroConfig.edicion} · <em>{registroConfig.lema}</em></span>

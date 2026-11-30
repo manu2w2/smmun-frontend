@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { page } from "$app/state";
     import { onMount } from "svelte";
     import { cubicOut } from "svelte/easing";
@@ -11,8 +12,8 @@
     let { children } = $props();
     let prefersReducedMotion = $state(false);
 
-    const isHome = $derived(page.url.pathname === "/");
-    const pageName = $derived(page.url.pathname === "/" ? "index" : page.url.pathname.replaceAll("/", "").replaceAll(" ", "-"));
+    const isHome = $derived(page.url.pathname === base + "/");
+    const pageName = $derived(page.url.pathname === base + "/" ? "index" : page.url.pathname.slice(base.length).replaceAll("/", "").replaceAll(" ", "-"));
     const canonicalUrl = $derived(`https://smmun.com${page.url.pathname}`);
     const socialImage = "https://smmun.com/assets/img/og_image.png";
 
@@ -23,7 +24,7 @@
 
 <svelte:head>
     <title>{page.data.title}</title>
-    <link rel="canonical" href={canonicalUrl}>
+    {#if import.meta.env.VITE_STAGING}<meta name="robots" content="noindex, nofollow">{:else}<link rel="canonical" href={canonicalUrl}>{/if}
     <meta name="description" content={page.data.description}>
     <meta name="theme-color" content="#190f5b">
     <meta property="og:type" content="website">
