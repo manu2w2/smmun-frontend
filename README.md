@@ -1,66 +1,56 @@
-# SMMUN 2027 - Our Spark
+# SMMUN 2027 · Our Spark
 
-[🌐 smmun.com](https://smmun.com)
+Sitio web del Modelo de Naciones Unidas del Sureste Mexicano para la edición 2027. El frontend se genera con SvelteKit y se publica como un sitio estático.
 
-Página web oficial del Modelo de Naciones Unidas del Sureste Mexicano para la edición 2027, desarrollado con SvelteKit.
+- [Sitio institucional](https://smmun.com)
+- [Registro de delegaciones de prueba](https://manu2w2.github.io/smmun-frontend/registro/delegaciones/)
+- [Registro de faculty de prueba](https://manu2w2.github.io/smmun-frontend/registro/faculty/)
 
-## Plataforma
+## Formularios y backend
 
-Este repositorio contiene únicamente el frontend estático.
+| Ruta | Función en `smmun-register` |
+| --- | --- |
+| `/registro/delegaciones/` | `delegation-registration` consulta el catálogo y recibe inscripciones. |
+| `/registro/faculty/` | `faculty-registration` recibe altas y ampliaciones de delegaciones oficiales. |
 
-La infraestructura, backend, CI/CD y servicios en la nube se administran en [`brunoanc/smmun-gcp`](https://github.com/brunoanc/smmun-gcp).
+[SMMUN Register](https://github.com/manu2w2/smmun-register) mantiene las API, el catálogo en Supabase, la recepción de comprobantes y el panel interno. Los formularios consultan en la API el estado de apertura y las condiciones vigentes. Cada formulario se muestra cerrado si falta su URL.
 
-## Desarrollo
+Los formularios anteriores se conservan como `page.old.svelte` bajo `src/routes/registro/`. [Infraestructura del sistema anterior](https://github.com/brunoanc/smmun-gcp).
 
-Requiere Node.js `^20.19.0` o `>=22.12.0`.
+## Desarrollo local
+
+Usa Node.js `^20.19.0` o `>=22.12.0`. La publicación de staging usa Node.js `24.18.0`.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-El formulario de delegaciones consulta la API de `smmun-register`. Define `VITE_DELEGATION_API_URL` como variable del proceso antes de ejecutar Vite. El registro se muestra cerrado si falta la configuración.
+Para probar los formularios con un backend local, inicia Supabase y configura las funciones según sus guías. Define ambas URLs como variables de proceso antes de iniciar Vite o compilar, de modo que SvelteKit incluya sus orígenes en la política de seguridad de contenido. [Guía de delegaciones](https://github.com/manu2w2/smmun-register/blob/stage/docs/delegation-registration.md) · [Guía de faculty](https://github.com/manu2w2/smmun-register/blob/stage/docs/faculty-registration.md)
 
-Antes de publicar cambios:
+```powershell
+$env:VITE_DELEGATION_API_URL = 'http://127.0.0.1:54321/functions/v1/delegation-registration'
+$env:VITE_FACULTY_API_URL = 'http://127.0.0.1:54321/functions/v1/faculty-registration'
+npm run dev
+```
+
+Configura en cada API el origen exacto que imprime Vite. Usa datos y comprobantes ficticios durante el desarrollo.
 
 ```bash
 npm run check
 npm run build
-```
-
-Para revisar la compilación:
-
-```bash
 npm run preview
 ```
 
-## Estructura
+## GitHub Pages de staging
 
-```text
-src/
-├── lib/
-│   ├── components/
-│   ├── data/
-│   └── styles/
-└── routes/
+La rama `stage` de [manu2w2/smmun-frontend](https://github.com/manu2w2/smmun-frontend) compila y publica en GitHub Pages. El [workflow](.github/workflows/pages.yml) configura `PAGES_BASE_PATH=/smmun-frontend`, fija `VITE_STAGING=true` y conecta ambos formularios con el proyecto aislado `smmun-staging`. La compilación se guarda en `build/`.
 
-static/
-└── assets/
-    ├── fonts/
-    ├── img/
-    └── pdf/
-```
+Los formularios publicados muestran un aviso de prueba y devuelven folios de staging. Los correos automáticos del ensayo están desactivados.
 
-## Configuración
+## Código y recursos
 
-La configuración general de la edición se encuentra en:
-
-* `src/lib/data/registro.ts`: edición, precios, contactos y registro.
-* `src/lib/data/comites.ts`: comités, tópicos, horarios y recursos.
-* `src/lib/data/delegaciones.json`: delegaciones disponibles.
-
-## Formularios de registro
-
-Los antiguos formularios de registro permanecen bajo `src/routes/registro/` como `page.old.svelte`.
-
-Para habilitar el registro de faculty en desarrollo, define VITE_FACULTY_API_URL antes de ejecutar Vite. El formulario consulta la edición y la tarifa vigentes en la API de smmun-register.
+- `src/routes/` contiene las páginas del sitio y los formularios.
+- `src/lib/registration/` contiene los clientes de las API y la validación del frontend.
+- `src/lib/data/registro.ts` y `src/lib/data/comites.ts` contienen la información editorial de la edición y los comités que muestra el sitio.
+- `static/assets/` y `static/brand/` contienen imágenes, fuentes y recursos de la identidad visual.
