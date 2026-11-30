@@ -18,7 +18,9 @@
         invalid_submission: "Revisa los datos y la aceptación del aviso de privacidad.",
         rate_limited: "Espera un minuto antes de volver a enviar.",
         too_large: "El envío supera el tamaño permitido. Revisa el archivo adjunto.",
-        key_conflict: "Ya se recibió un envío con esta referencia. Verifica el acuse en tu correo antes de iniciar otro trámite."
+        key_conflict: import.meta.env.VITE_STAGING
+            ? "Ya se recibió un envío con esta referencia. Pide al equipo de pruebas que compruebe el folio en el panel."
+            : "Ya se recibió un envío con esta referencia. Verifica el acuse en tu correo antes de iniciar otro trámite."
     };
     let status = $state<FacultyStatus>();
     let loadFailed = $state(false);
@@ -144,7 +146,11 @@
         <h2 tabindex="-1" bind:this={heading}>Solicitud recibida</h2>
         <p>Conserva tu folio de faculty para consultas y ampliaciones.</p>
         <p class="folio"><strong>{received}</strong></p>
-        <p>El pago está en revisión. Enviaremos el acuse al correo registrado en el alta. Tras la aprobación del pago, cada integrante deberá completar su registro de delegaciones.</p>
+        {#if import.meta.env.VITE_STAGING}
+            <p>El pago simulado está en revisión. El equipo puede consultar el folio en el panel de pruebas. Los correos automáticos están desactivados.</p>
+        {:else}
+            <p>El pago está en revisión. Enviaremos el acuse al correo registrado en el alta. Tras la aprobación del pago, cada integrante deberá completar su registro de delegaciones.</p>
+        {/if}
         <a href="{base}/registro/">Volver a las convocatorias</a>
     {:else if !status.open}
         <h2 tabindex="-1" bind:this={heading}>Registro de faculty cerrado</h2>

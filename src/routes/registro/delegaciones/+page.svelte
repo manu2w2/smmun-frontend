@@ -198,7 +198,11 @@
         <h2 tabindex="-1" bind:this={title}>Solicitud recibida</h2>
         <p>Folio de la solicitud <strong class="folio">{result.folio}</strong>. Conserve este folio para cualquier consulta con Finanzas.</p>
         {#if result.waitlisted}<p class="message">La solicitud se registró en la lista de espera.</p>{/if}
-        <p>El acuse de recibo se enviará a la persona que presentó la solicitud. El Comité Organizador comunicará la asignación una vez confirmada.</p>
+        {#if import.meta.env.VITE_STAGING}
+            <p>El equipo puede consultar el folio en el panel de pruebas. Los correos automáticos están desactivados.</p>
+        {:else}
+            <p>El acuse de recibo se enviará a la persona que presentó la solicitud. El Comité Organizador comunicará la asignación una vez confirmada.</p>
+        {/if}
         <a href="{base}/registro/">Volver a convocatorias</a>
     {:else if !available}
         {#if busy}<p role="status">Consultando el registro…</p>
@@ -239,7 +243,7 @@
                             </label>
                         </div>
                     {:else if step === 1}
-                        <p class="intro">Para participar, se requiere cursar la secundaria o un nivel educativo superior y tener al menos 12 años cumplidos para la fecha de inicio del Modelo.</p>
+                        <p class="intro">Para participar, se requiere cursar la secundaria o un nivel educativo superior y haber cumplido 12 años a más tardar el día anterior al inicio del Modelo.</p>
                         {#each participants.slice(0, people) as person, index (index)}
                             <fieldset class="form-card">
                                 <legend>{people === 1 ? "Participante" : `Participante ${index + 1}`}</legend>
@@ -320,7 +324,7 @@
                             <p>{people === 1 ? "Individual" : "Codelegación"} · {official ? "Delegación oficial" : "Independiente"}</p>
                             <ul>
                                 {#each participants.slice(0, people) as person, index (index)}
-                                    <li>{person.firstName} {person.lastName}{index === (people === 1 ? 0 : responsible) ? " · Recibe el acuse" : ""}</li>
+                                    <li>{person.firstName} {person.lastName}{index === (people === 1 ? 0 : responsible) ? (import.meta.env.VITE_STAGING ? " · Responsable de la solicitud" : " · Recibe el acuse") : ""}</li>
                                 {/each}
                                 {#each preferences as choice (choice.committee)}
                                     <li>{choice.committee} · {choice.ids.map(id => optionsFor(choice.committee).find(option => option.id === id)?.name).join(", ")}</li>
