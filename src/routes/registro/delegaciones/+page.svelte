@@ -1,7 +1,7 @@
 <script lang="ts">
     import { base } from "$app/paths";
     import { onMount, tick } from "svelte";
-    import { delegationRequest, experiences, fields, levels, todayInMexico, yearsEarlier } from "$lib/registration/delegations";
+    import { delegationRequest, fields, levels, todayInMexico, yearsEarlier } from "$lib/registration/delegations";
     import type { RegistrationStatus } from "$lib/registration/delegations";
     import RegistrationPage from "$lib/components/RegistrationPage.svelte";
 
@@ -9,9 +9,9 @@
     type Preference = { committee: string; ids: string[] };
     const steps = ["Modalidad", "Participantes", "Preferencias", "Pago y revisión"];
     const participantGroups = [
-        { title: "Datos personales y escolares", fields: fields.slice(0, 8) },
-        { title: "Contacto de emergencia", fields: fields.slice(8, 11) },
-        { title: "Accesibilidad y salud", fields: fields.slice(11) },
+        { title: "Datos personales y escolares", fields: fields.slice(0, 7) },
+        { title: "Contacto de emergencia", fields: fields.slice(7, 10) },
+        { title: "Accesibilidad y salud", fields: fields.slice(10) },
     ];
     const empty = (): Person => Object.fromEntries([...fields.map(([key]) => [key, ""]), ["otherLevel", ""]]);
     const messages: Record<string, string> = {
@@ -264,7 +264,7 @@
                                                     {#if type === "select"}
                                                         <select bind:value={person[key]} required>
                                                             <option value="">Seleccione una opción</option>
-                                                            {#each key === "level" ? levels : experiences as option (option)}
+                                                            {#each levels as option (option)}
                                                                 <option value={option}>{option}</option>
                                                             {/each}
                                                         </select>

@@ -22,14 +22,13 @@ export const fields = [
     ["firstName", "Nombres", "text"], ["lastName", "Apellidos", "text"],
     ["birthDate", "Fecha de nacimiento", "date"], ["email", "Correo electrónico", "email"],
     ["phone", "Teléfono", "tel"], ["school", "Institución educativa", "text"],
-    ["level", "Nivel educativo", "select"], ["experience", "Experiencia en MUN", "select"],
+    ["level", "Nivel educativo", "select"],
     ["emergencyName", "Nombre del contacto de emergencia", "text"], ["emergencyRelation", "Parentesco o relación", "text"],
     ["emergencyPhone", "Teléfono de emergencia", "tel"], ["accessibility", "Necesidades de accesibilidad", "textarea"],
     ["allergies", "Alergias y restricciones alimentarias", "textarea"], ["medical", "Información médica relevante", "textarea"]
 ] as const;
 export const levels = ["Secundaria", "Preparatoria/bachillerato", "Técnico superior universitario",
     "Universidad/licenciatura", "Maestría", "Doctorado", "Otro equivalente"];
-export const experiences = ["Ninguno", "1–2", "3–5", "6–10", "Más de 10"];
 export const todayInMexico = () => new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
