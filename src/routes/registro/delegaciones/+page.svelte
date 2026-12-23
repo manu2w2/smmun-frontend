@@ -57,6 +57,7 @@
         person.birthDate && person.birthDate > yearsEarlier(todayInMexico(), 18)));
     const ageLimit = $derived(status?.startsOn ? yearsEarlier(status.startsOn, 12) : "");
     const optionsFor = (committee: string) => status?.options.filter(option => option.committee === committee) ?? [];
+    const preferenceLimit = (committee: string) => committee === "Corte IDH" ? 1 : 3;
     const paymentRequired = $derived(!official && !waiting);
     const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 
@@ -119,7 +120,7 @@
 
     function validPreferences() {
         return preferences.every(choice => choice.committee &&
-            choice.ids.filter(Boolean).length === Math.min(3, optionsFor(choice.committee).length));
+            choice.ids.filter(Boolean).length === Math.min(preferenceLimit(choice.committee), optionsFor(choice.committee).length));
     }
 
     async function advance(event: SubmitEvent) {
@@ -292,7 +293,7 @@
                         {#if committees.length === 0}
                             <p>Actualmente no hay comités disponibles para la selección. El Comité Organizador revisará la solicitud manualmente.</p>
                         {:else}
-                            <p>Indique los comités en orden de preferencia y seleccione hasta tres representaciones por comité.</p>
+                            <p>Indique los comités en orden de preferencia y seleccione hasta tres representaciones por comité. En Corte IDH elija un solo rol, incluso si ya no hay plazas disponibles.</p>
                             {#each preferences as choice, index (index)}
                                 <fieldset class="form-card">
                                     <legend>Preferencia {index + 1}</legend>
@@ -304,11 +305,11 @@
                                             {/each}
                                         </select>
                                     </label>
-                                    {#each optionsFor(choice.committee).slice(0, 3) as _, rank (rank)}
-                                        <label>Representación {rank + 1}
+                                    {#each optionsFor(choice.committee).slice(0, preferenceLimit(choice.committee)) as _, rank (rank)}
+                                        <label>{choice.committee === "Corte IDH" ? "Rol" : `Representación ${rank + 1}`}
                                             <select value={choice.ids[rank] ?? ""} required
                                                 onchange={event => { choice.ids[rank] = event.currentTarget.value; }}>
-                                                <option value="">Seleccione una representación</option>
+                                                <option value="">{choice.committee === "Corte IDH" ? "Seleccione un rol" : "Seleccione una representación"}</option>
                                                 {#each optionsFor(choice.committee) as option (option.id)}
                                                     <option value={option.id} disabled={choice.ids.some((id, j) => j !== rank && id === option.id)}>{option.name}</option>
                                                 {/each}
