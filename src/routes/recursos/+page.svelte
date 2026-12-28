@@ -1,17 +1,16 @@
 <script lang="ts">
-    import { base } from "$app/paths";
-    import { registroConfig } from "$lib/data/registro";
+    import { siteConfig } from "#lib/data/site.ts";
 </script>
 
 <section class="resources-coming-soon">
     <div class="orbit orbit-one"></div>
     <div class="orbit orbit-two"></div>
-    <img class="star star-one" src="{base}/assets/img/stars/1.svg" alt="" />
-    <img class="star star-two" src="{base}/assets/img/stars/6.svg" alt="" />
-    <img class="star star-three" src="{base}/assets/img/stars/10.svg" alt="" />
+    <img class="star star-one" src="/smmun-frontend/assets/img/stars/1.svg" alt="" />
+    <img class="star star-two" src="/smmun-frontend/assets/img/stars/6.svg" alt="" />
+    <img class="star star-three" src="/smmun-frontend/assets/img/stars/10.svg" alt="" />
 
     <div class="content">
-        <span class="eyebrow">{registroConfig.edicion}</span>
+        <span class="eyebrow">{siteConfig.edicion}</span>
         <h1>Comités y manuales</h1>
         <p>Próximamente encontrarás los manuales y otros recursos necesarios para que llegues preparado al debate.</p>
 
@@ -20,7 +19,7 @@
             <div aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
 
-        <a href="{base}/">Volver al inicio <span aria-hidden="true">→</span></a>
+        <a href="/smmun-frontend/">Volver al inicio <span aria-hidden="true">→</span></a>
     </div>
 </section>
 
@@ -35,7 +34,7 @@
         color: #ffffff;
         background:
             linear-gradient(rgba(10, 7, 45, 0.76), rgba(25, 15, 91, 0.8)),
-            var(--navy) url("/assets/img/hero.webp") center / cover;
+            var(--navy) url("/smmun-frontend/assets/img/hero.webp") center / cover;
     }
 
     .content {

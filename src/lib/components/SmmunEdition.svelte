@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { base } from "$app/paths";
     let {
         year,
         edition,
@@ -22,7 +21,7 @@
     const imageIndexes = [0, 1, 2];
 </script>
 
-<article class:reverse style="--edition-color: {bgColor}; --heading-color: {color}">
+<article class={{ reverse }} style="--edition-color: {bgColor}; --heading-color: {color}">
     <header>
         <span>SMMUN {year}</span>
         <h2>{edition}</h2>
@@ -36,9 +35,9 @@
         {#if hasImages}
             <div class="gallery">
                 {#each imageIndexes as index}
-                    <figure class:wide={index === 0}>
+                    <figure class={{ wide: index === 0 }}>
                         <img
-                            src="{base}/assets/img/ediciones/{year}/img{index + 1}.webp"
+                            src="/smmun-frontend/assets/img/ediciones/{year}/img{index + 1}.webp"
                             alt="Edición {year} del SMMUN"
                             loading="lazy"
                         />

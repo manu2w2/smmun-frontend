@@ -1,16 +1,15 @@
 <script lang="ts">
-    import { base } from "$app/paths";
-    import { etiquetaEdicion } from "$lib/data/registro";
+    import { etiquetaEdicion } from "#lib/data/site.ts";
 
     let { text, edition = etiquetaEdicion, tagline = "Enciende tu voz. Comparte lo que te mueve.", compact = false }: { text: string; edition?: string; tagline?: string; compact?: boolean } = $props();
 </script>
 
-<section class="registration-title" class:compact>
-    <img class="registration-title__star registration-title__star--left" src="{base}/assets/img/stars/4.svg" alt="" />
-    <img class="registration-title__star registration-title__star--right" src="{base}/assets/img/stars/9.svg" alt="" />
+<section class={["registration-title", { compact }]}>
+    <img class="registration-title__star registration-title__star--left" src="/smmun-frontend/assets/img/stars/4.svg" alt="" />
+    <img class="registration-title__star registration-title__star--right" src="/smmun-frontend/assets/img/stars/9.svg" alt="" />
 
     <div class="registration-title__inner">
-        <img class="registration-title__logo" src={base + (compact ? "/brand/logos/primary.png" : "/assets/img/logos/principal.svg")} alt="Logo del SMMUN" />
+        <img class="registration-title__logo" src={compact ? "/smmun-frontend/brand/logos/primary.png" : "/smmun-frontend/assets/img/logos/principal.svg"} alt="Logo del SMMUN" />
 
         <div class="registration-title__copy">
             <span>{edition}</span>
@@ -33,7 +32,7 @@
         background:
             radial-gradient(circle at 25% 85%, rgba(255, 87, 182, 0.22), transparent 34%),
             radial-gradient(circle at 80% 12%, rgba(103, 227, 255, 0.14), transparent 28%),
-            rgba(18, 10, 76, 0.86) url("/assets/img/hero.webp") 58% center / cover;
+            rgba(18, 10, 76, 0.86) url("/smmun-frontend/assets/img/hero.webp") 58% center / cover;
     }
 
     .registration-title::after {
