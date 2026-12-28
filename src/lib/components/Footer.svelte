@@ -1,26 +1,25 @@
 <script lang="ts">
-    import { base } from "$app/paths";
-    import { registroConfig } from "$lib/data/registro";
+    import { siteConfig } from "#lib/data/site.ts";
 </script>
 
 <footer>
-    <img class="decor decor-left" src="{base}/assets/img/stars/5.svg" alt="" />
-    <img class="decor decor-right" src="{base}/assets/img/stars/10.svg" alt="" />
+    <img class="decor decor-left" src="/smmun-frontend/assets/img/stars/5.svg" alt="" />
+    <img class="decor decor-right" src="/smmun-frontend/assets/img/stars/10.svg" alt="" />
 
     <div class="footer-main">
         <div class="identity">
-            <img src="{base}/assets/img/logos/principal.svg" alt="Logo del SMMUN" />
+            <img src="/smmun-frontend/assets/img/logos/principal.svg" alt="Logo del SMMUN" />
             <div>
                 <p>Modelo de Naciones Unidas<br />del Sureste Mexicano</p>
-                <span>{registroConfig.edicion} · <em>{registroConfig.lema}</em></span>
+                <span>{siteConfig.edicion} - <em>{siteConfig.lema}</em></span>
             </div>
         </div>
 
         <div class="contact">
             <h2>¡Ponte en contacto!</h2>
-            <a href={`mailto:${registroConfig.contactos.secretariaGeneral}`}>{registroConfig.contactos.secretariaGeneral}</a>
-            <a href={`mailto:${registroConfig.contactos.contacto}`}>{registroConfig.contactos.contacto}</a>
-            <a href={`mailto:${registroConfig.contactos.finanzas}`}>{registroConfig.contactos.finanzas}</a>
+            <a href={`mailto:${siteConfig.contactos.secretariaGeneral}`}>{siteConfig.contactos.secretariaGeneral}</a>
+            <a href={`mailto:${siteConfig.contactos.contacto}`}>{siteConfig.contactos.contacto}</a>
+            <a href={`mailto:${siteConfig.contactos.finanzas}`}>{siteConfig.contactos.finanzas}</a>
         </div>
 
         <div class="social">
@@ -134,8 +133,8 @@
         height: 2.7rem;
         place-items: center;
         border-radius: 50%;
-        color: var(--navy);
-        background: var(--pink);
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--pink), var(--coral), var(--yellow));
         font-size: 1.25rem;
         text-decoration: none;
         transition: transform 180ms ease;

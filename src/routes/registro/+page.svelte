@@ -1,20 +1,48 @@
 <script lang="ts">
-    import { base } from "$app/paths";
     import { onMount } from "svelte";
-    import { delegationRequest } from "$lib/registration/delegations";
-    import { facultyStatus } from "$lib/registration/faculty";
-    let facultyOpen = $state(false);
-    let delegationsOpen = $state(false);
+    import { delegationAvailability } from "#lib/registration/delegations.ts";
+    import { facultyStatus } from "#lib/registration/faculty.ts";
+    import { draftChanges, draftPrefix, listDrafts } from "#lib/registration/drafts.ts";
+    import { siteConfig } from "#lib/data/site.ts";
+
+    const forms = ["delegaciones", "faculty"];
+    type Availability = "upcoming" | "open" | "closed" | "waitlist" | "loading" | "unavailable";
+    const labels = {
+        upcoming: "Próximamente", open: "Abierto", closed: "Cerrado", waitlist: "Lista de espera",
+        loading: "Consultando…", unavailable: "No disponible"
+    };
+    let availability = $state<Availability[]>(["loading", "loading", "upcoming"]);
+    let drafts = $state.raw<{ name: string; submitted: boolean }[]>([]);
+
+    function checkDrafts() {
+        drafts = listDrafts(draftPrefix).map(({ name, submitted }) => ({ name, submitted }));
+    }
+
+    function actionLabel(index: number) {
+        const form = forms[index];
+        if (!form) return;
+        const prefix = draftPrefix + form + "/";
+        const stored = drafts.filter(draft => draft.name.startsWith(prefix));
+        if (stored.some(draft => draft.submitted)) return "Consultar estado de mi solicitud";
+        const open = availability[index] === "open" || availability[index] === "waitlist";
+        if (open && stored.some(draft => draft.name === prefix + siteConfig.edicion)) return "Retomar solicitud";
+        if (stored.length) return "Administrar borrador";
+        if (open) return "Registro de " + form;
+    }
+
     onMount(() => {
-        facultyStatus().then(status => { facultyOpen = status.open; }).catch(() => {});
-        delegationRequest("status").then(status => { delegationsOpen = status.open === true; }).catch(() => {});
+        checkDrafts();
+        draftChanges.addEventListener("change", checkDrafts);
+        [delegationAvailability(), facultyStatus()].forEach((request, index) => {
+            request.then(status => availability[index] = status.state).catch(() => availability[index] = "unavailable");
+        });
+        return () => draftChanges.removeEventListener("change", checkDrafts);
     });
-    import { registroConfig } from "$lib/data/registro";
 
     const convocatorias = [
         {
             title: "Convocatoria de delegaciones",
-            image: "/assets/img/registro-delegaciones.webp",
+            image: "/smmun-frontend/assets/img/registro-delegaciones.webp",
             alt: "Delegaciones participantes de SMMUN",
             color: "#ff57b6",
             text: "Existen dos modalidades de participación: individual y en codelegación (dos personas). Dependiendo del comité, la participación podrá ser individual, en pareja o en ambas modalidades.",
@@ -22,15 +50,15 @@
         },
         {
             title: "Convocatoria de faculty",
-            image: "/assets/img/registro-faculty.webp",
-            alt: "Faculty advisors de SMMUN",
+            image: "/smmun-frontend/assets/img/registro-faculty.webp",
+            alt: "Faculty Advisors de SMMUN",
             color: "#00608a",
-            text: "Una Delegación Oficial es un grupo de participantes que representa a una misma institución dentro del SMMUN y cuenta con el acompañamiento de una persona Faculty Advisor, responsable de orientar, apoyar y dar seguimiento a sus delegaciones durante el Modelo.",
+            text: "Una delegación oficial es un grupo de participantes que representa a una misma institución dentro del SMMUN y cuenta con el acompañamiento de una persona Faculty Advisor, responsable de orientar, apoyar y dar seguimiento a sus delegaciones durante el Modelo.",
             callout: "¿Quieres representar a tu institución? Este es el primer paso."
         },
         {
             title: "Convocatoria de staff",
-            image: "/assets/img/registro-staff.webp",
+            image: "/smmun-frontend/assets/img/registro-staff.webp",
             alt: "Equipo de staff de SMMUN",
             color: "#ff6b6b",
             text: "¿Quieres conocer un poco de la magia que se vive formando parte de la Secretaría de Logística y Eventos?",
@@ -39,20 +67,23 @@
     ];
 </script>
 
+<svelte:window onstorage={checkDrafts} onpageshow={checkDrafts} />
+
 <section class="registration-hero">
-    <img class="hero-star star-left" src="{base}/assets/img/stars/3.svg" alt="" />
-    <img class="hero-star star-right" src="{base}/assets/img/stars/8.svg" alt="" />
+    <img class="hero-star star-left" src="/smmun-frontend/assets/img/stars/3.svg" alt="" />
+    <img class="hero-star star-right" src="/smmun-frontend/assets/img/stars/8.svg" alt="" />
     <span>¡Forma parte del SMMUN!</span>
-    <h1>Registro {registroConfig.anio}</h1>
+    <h1>Registro {siteConfig.anio}</h1>
     <p>Consulta las convocatorias de esta edición.</p>
 </section>
 
 <section class="registration-options" aria-label="Convocatorias">
     {#each convocatorias as convocatoria, index}
-        <article class:reverse={index % 2 === 1} style="--card-color: {convocatoria.color}">
+        {const action = $derived(actionLabel(index))}
+        <article class={{ reverse: index % 2 === 1 }} style="--card-color: {convocatoria.color}">
             <figure>
-                <img src={base + convocatoria.image} alt={convocatoria.alt} loading={index === 0 ? "eager" : "lazy"} />
-                <span>{(index === 0 && delegationsOpen) || (index === 1 && facultyOpen) ? "Abierto" : "Próximamente"}</span>
+                <img src={convocatoria.image} alt={convocatoria.alt} loading={index === 0 ? "eager" : "lazy"} />
+                <span>{labels[availability[index]]}</span>
             </figure>
 
             <div class="card-copy">
@@ -60,14 +91,12 @@
                 <h2>{convocatoria.title}</h2>
                 <p>{convocatoria.text}</p>
                 <strong>{convocatoria.callout}</strong>
-                {#if index === 0 && delegationsOpen}
-                <a class="delegation-link" href="{base}/registro/delegaciones/">Registro de delegaciones</a>
-                {:else if index === 1 && facultyOpen}
-                <a class="delegation-link" href="{base}/registro/faculty/">Registro de faculty</a>
+                {#if action}
+                    <a class="delegation-link" href={"/smmun-frontend/registro/" + forms[index] + "/"}>{action}</a>
                 {:else}
-                <button type="button" disabled aria-disabled="true">
-                    Inscripciones próximamente
-                </button>
+                    <button type="button" disabled aria-disabled="true">
+                        {availability[index] === "upcoming" ? "Inscripciones próximamente" : labels[availability[index]]}
+                    </button>
                 {/if}
             </div>
         </article>
@@ -76,6 +105,7 @@
 
 <style>
     .delegation-link {
+        margin-top: 2rem;
         display: inline-flex;
         min-height: 3.5rem;
         max-width: 100%;
@@ -100,7 +130,7 @@
         text-align: center;
         background:
             linear-gradient(rgba(16, 10, 67, 0.68), rgba(16, 10, 67, 0.78)),
-            var(--navy) url("/assets/img/hero.webp") center / cover;
+            var(--navy) url("/smmun-frontend/assets/img/hero.webp") center / cover;
     }
 
     .registration-hero > span {

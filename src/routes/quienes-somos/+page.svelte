@@ -1,11 +1,10 @@
 <script lang="ts">
-    import { base } from "$app/paths";
-    import SmmunEdition from "$lib/components/SmmunEdition.svelte";
-    import { registroConfig } from "$lib/data/registro";
+    import SmmunEdition from "#lib/components/SmmunEdition.svelte";
+    import { siteConfig } from "#lib/data/site.ts";
 
     const mission = "Ofrecer una experiencia formativa que reconozca y celebre la esencia única de cada persona, construyendo espacios donde las juventudes puedan expresar sus ideas, descubrir su voz y asumirse como agentes de cambio. A través del debate, la reflexión y la convivencia, buscamos fomentar habilidades como la empatía, la colaboración, la escucha activa y el liderazgo con propósito.\n\nBuscamos crear una experiencia que trascienda lo académico y permita encender en cada asistente esa chispa interior que impulsa a crear un mundo más justo, consciente y profundamente humano.";
 
-    const vision = `Ser la edición donde cada persona encuentre un espacio para reconocerse, conectar con su voz y compartir lo que la mueve. Un Modelo que abrace la autenticidad, celebre la diversidad y permita que las ideas surjan desde lo más íntimo para proyectarse hacia lo colectivo. ${registroConfig.edicion} será un punto de encuentro entre historias, emociones y visiones del mundo; un lugar donde las chispas individuales se enciendan al encontrarse con otras, creando una comunidad que inspire, transforme y deje huella más allá del debate.`;
+    const vision = `Ser la edición donde cada persona encuentre un espacio para reconocerse, conectar con su voz y compartir lo que la mueve. Un Modelo que abrace la autenticidad, celebre la diversidad y permita que las ideas surjan desde lo más íntimo para proyectarse hacia lo colectivo. ${siteConfig.edicion} será un punto de encuentro entre historias, emociones y visiones del mundo; un lugar donde las chispas individuales se enciendan al encontrarse con otras, creando una comunidad que inspire, transforme y deje huella más allá del debate.`;
 
     const ediciones = [
         {
@@ -100,7 +99,7 @@
 </script>
 
 <section class="about-hero">
-    <img class="about-star" src="{base}/assets/img/stars/2.svg" alt="" />
+    <img class="about-star" src="/smmun-frontend/assets/img/stars/2.svg" alt="" />
     <div class="about-heading">
         <span>Conoce nuestra historia</span>
         <h1>¿Quiénes somos?</h1>
@@ -110,10 +109,10 @@
         <div class="about-copy">
             <p>El Modelo de Naciones Unidas del Sureste Mexicano (SMMUN) es un espacio donde las ideas, las voces y la pasión de las juventudes cobran vida. Inspirado en la Organización de las Naciones Unidas, reúne a estudiantes con motivaciones únicas para entender el mundo y transformarlo.</p>
             <p>Aquí, cada persona tiene la oportunidad de descubrir su voz, compartir sus ideas y aprender del encuentro con otras perspectivas. A través del debate, la reflexión y la convivencia, el SMMUN busca que las juventudes desarrollen empatía, pensamiento crítico y liderazgo con propósito.</p>
-            <p>Tras el éxito de su primer año en 2016, se llevan a cabo ediciones anuales en Mérida, Yucatán. Estudiantes de secundaria, preparatoria y universidad entre los {registroConfig.participantes.edadMinima} y {registroConfig.participantes.edadMaxima} años están invitados a participar en uno de los principales espacios de participación juvenil inspirados en la ONU en el sureste de México.</p>
+            <p>Tras el éxito de su primer año en 2016, se llevan a cabo ediciones anuales en Mérida, Yucatán. Estudiantes de secundaria, preparatoria y universidad están invitados a participar en uno de los principales espacios de participación juvenil inspirados en la ONU en el sureste de México.</p>
         </div>
         <figure>
-            <img src="{base}/assets/img/about.webp" alt="Participante de SMMUN" />
+            <img src="/smmun-frontend/assets/img/about.webp" alt="Participante de SMMUN" />
         </figure>
     </div>
 </section>
@@ -123,11 +122,11 @@
         <h2>¿Qué buscamos con esta edición?</h2>
         <p>En un mundo donde lo colectivo opaca lo personal, esta edición busca volver a mirar al individuo. A cada historia, cada emoción, cada pregunta, cada esfuerzo.</p>
         <p>Porque el cambio que buscamos para el mundo no comienza en una idea abstracta: comienza en una persona. Y esa primera chispa, cuando encuentra a otras que brillan y sueñan igual que ella, se convierte en fuego.</p>
-        <p>“{registroConfig.lema}” es un homenaje a la humanidad hecha persona. A lo que somos cuando reconocemos nuestro valor, compartimos lo que nos mueve y decidimos construir algo con sentido.</p>
+        <p>“{siteConfig.lema}” es un homenaje a la humanidad hecha persona. A lo que somos cuando reconocemos nuestro valor, compartimos lo que nos mueve y decidimos construir algo con sentido.</p>
         <strong>Somos personas encendiendo su chispa.</strong>
     </div>
     <figure>
-        <img src="{base}/assets/img/edition-galaxy.webp" alt={`Galaxia, inspiración visual de ${registroConfig.lema}`} loading="lazy" />
+        <img src="/smmun-frontend/assets/img/edition-galaxy.webp" alt={`Galaxia, inspiración visual de ${siteConfig.lema}`} loading="lazy" />
     </figure>
 </section>
 
@@ -137,13 +136,13 @@
         <p>{mission}</p>
     </div>
     <figure>
-        <img src="{base}/assets/img/mission.webp" alt="Equipo de SMMUN" loading="lazy" />
+        <img src="/smmun-frontend/assets/img/mission.webp" alt="Equipo de SMMUN" loading="lazy" />
     </figure>
 </section>
 
 <section class="purpose-section vision">
     <figure>
-        <img src="{base}/assets/img/vision.webp" alt="Integrantes de SMMUN" loading="lazy" />
+        <img src="/smmun-frontend/assets/img/vision.webp" alt="Integrantes de SMMUN" loading="lazy" />
     </figure>
     <div class="purpose-copy">
         <span class="vertical-label">VISIÓN</span>

@@ -20,6 +20,7 @@ jobs:
     env:
       PAGES_BASE_PATH: /smmun-frontend
       VITE_STAGING: 'true'
+      VITE_ENABLE_REGISTRATION: 'false'
       VITE_DELEGATION_API_URL: https://thospiqlsgtsxzkbpkux.supabase.co/functions/v1/delegation-registration
       VITE_FACULTY_API_URL: https://thospiqlsgtsxzkbpkux.supabase.co/functions/v1/faculty-registration
     steps:
